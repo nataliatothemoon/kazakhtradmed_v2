@@ -15,11 +15,17 @@ Dala dári follows the ETERNA hero (`cursor/eterna-homepage-v1` of `eterna-tech-
 - `components/site/*`: header (sticky, mobile menu), footer, container, section header, page shell, reveal, logo, disclaimer.
 - `components/visuals/globe.tsx`: decorative orthographic graticule centred on Central Asia, adapted from ETERNA's hero globe. Server-rendered SVG, `aria-hidden`.
 
-## Serving under `eternalabs.tech/dala-dari` (not implemented)
+## Serving under `eternalabs.tech/dala-dari`
 
-All internal navigation uses `next/link` / `next/navigation` with root-relative paths, which Next prefixes automatically once `basePath` is set. Verified by temporarily setting `basePath: "/dala-dari"`: pages, assets, fonts and links all resolve. To go live:
+Implemented in this repo.
 
-1. `next.config.ts`: add `basePath: "/dala-dari"` (and `assetPrefix` only if assets are served from another origin).
-2. `app/consult/consult-form.tsx`: `fetch("/api/consult")` is the one hard-coded absolute path and returns 404 under a basePath. Prefix it (for example with `process.env.NEXT_PUBLIC_BASE_PATH`).
-3. Eterna side: rewrite `/dala-dari` and `/dala-dari/:path*` to this deployment. Because `basePath` already prefixes `/_next/*` assets, no separate `/_next` rewrite is needed.
-4. Optional: set `metadataBase` in `app/layout.tsx` and `NEXT_PUBLIC_PARENT_URL` (defaults to `https://eternalabs.tech`) for the footer link back to ETERNA.
+- `next.config.ts` sets `basePath` to `/dala-dari`. Override with `NEXT_PUBLIC_BASE_PATH` (`/` for root). The normalised value is inlined for client code, and when a basePath is set `/` redirects to it so the standalone Vercel URL is not a 404.
+- `lib/base-path.ts` exports `apiUrl()`; `app/consult/consult-form.tsx` uses it for `fetch(apiUrl("/api/consult"))`. `next/link` and `next/navigation` prefix the basePath themselves.
+- Eterna side: rewrite `/dala-dari` and `/dala-dari/:path*` to this deployment. `basePath` already prefixes `/_next/*`, so no separate `/_next` rewrite is needed.
+- Env vars: see `.env.example` (`NEXT_PUBLIC_BASE_PATH`, `NEXT_PUBLIC_PARENT_URL`, `AI_GATEWAY_API_KEY`).
+
+## Open design questions (defaults in place, pending confirmation from Natalia)
+
+1. Footer links back to `https://eternalabs.tech` (`NEXT_PUBLIC_PARENT_URL`).
+2. Footer keeps the "Part of ETERNA" line.
+3. No stage badge.

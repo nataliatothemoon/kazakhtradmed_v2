@@ -6,6 +6,7 @@ import { CitationChip } from "@/components/catalog/citation-chip";
 import { DisclaimerBanner } from "@/components/site/disclaimer";
 import { Button } from "@/components/ui/button";
 import { Label, Textarea } from "@/components/ui/input";
+import { apiUrl } from "@/lib/base-path";
 import { matchPlants, SYMPTOM_OPTIONS } from "@/lib/consult/match";
 import { hasRedFlags, RED_FLAGS } from "@/lib/consult/safety";
 import type { ConsultMatch } from "@/lib/consult/match";
@@ -44,7 +45,7 @@ export function ConsultForm() {
     setMatches(next);
     setBusy(true);
     try {
-      const response = await fetch("/api/consult", {
+      const response = await fetch(apiUrl("/api/consult"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

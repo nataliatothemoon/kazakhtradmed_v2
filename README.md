@@ -17,14 +17,14 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:43123](http://localhost:43123).
+Open [http://localhost:43123/dala-dari](http://localhost:43123/dala-dari). The app is served under the `/dala-dari` base path by default (for `eternalabs.tech/dala-dari`); set `NEXT_PUBLIC_BASE_PATH=/` to run at the root.
 
 ```bash
 npm run build
 npm start
 ```
 
-No environment variables are required for the catalog or the local matcher.
+No environment variables are required for the catalog or the local matcher. See `.env.example` for the optional ones (`NEXT_PUBLIC_BASE_PATH`, `NEXT_PUBLIC_PARENT_URL`, `AI_GATEWAY_API_KEY`).
 
 Optional: set `AI_GATEWAY_API_KEY` (or deploy on Vercel with OIDC) so `/consult` can write a short prose summary of **retrieved** rows. Without a key, the same plant cards still appear.
 
@@ -34,7 +34,7 @@ Pulse, tongue/eye photos, lesion images, PASI scores, hemoscanning, CMS Osipov, 
 
 ## Deploy on Vercel
 
-Standard Next.js. Framework preset: Next.js. Optional env: `AI_GATEWAY_API_KEY`.
+Standard Next.js. Framework preset: Next.js. Optional env: `AI_GATEWAY_API_KEY`, `NEXT_PUBLIC_BASE_PATH`, `NEXT_PUBLIC_PARENT_URL` (see `.env.example`). To expose it at `eternalabs.tech/dala-dari`, the Eterna site rewrites `/dala-dari` and `/dala-dari/:path*` to this deployment.
 
 ## Stack
 
